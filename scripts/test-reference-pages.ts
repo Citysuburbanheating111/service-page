@@ -228,4 +228,15 @@ for (const key of originalUrlPages) {
   assert.ok(navigationPaths.has(`/services/${key}/`), `Not in the navigation: ${key}`)
   assert.equal(proxy(new NextRequest(`http://localhost/services/${key}/?gclid=ad`)).headers.get('location'), null, `Ad URL redirects: ${key}`)
 }
+// The expired "$50 service calls" offer card is gone from every stored page; the other two offers stay.
+for (const [key, snapshot] of Object.entries(referenceSnapshots)) {
+  const pricing = snapshot.sections.find((section) => section.module === 'pricing')
+  for (const markup of [snapshot.html, pricing?.html || '']) {
+    assert.ok(!markup.includes('No duct cleaning') && !markup.includes('$50</span>'), `$50 offer card still on ${key}`)
+  }
+  if (pricing) {
+    assert.ok(pricing.html.includes('$500') && pricing.html.includes('$1,000'), `Kept offers missing on ${key}`)
+    assert.ok(!pricing.contentFields?.some((field) => /No duct cleaning/.test(field.value) || field.value === '$50'), `$50 offer fields left on ${key}`)
+  }
+}
 console.log('Reference checks passed: 23 exact live URLs (12 -near-me, 11 Google Ads pages on their original URL; old addresses redirect), 4 retained keyword pages, 36 consolidated overlaps (14 removed pages go to their category page), cards, editable markup and schema.')
