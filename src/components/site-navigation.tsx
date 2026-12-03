@@ -1,7 +1,7 @@
 'use client'
 
 import {useEffect, useRef, useState} from 'react'
-import {liveMenu, servicesMenu} from '@/lib/site-navigation'
+import {brandsMenu, liveMenu, servicesMenu} from '@/lib/site-navigation'
 
 /** One crawlable menu shared by desktop and mobile, with no duplicate link tree. */
 export function SiteNavigation() {
@@ -49,6 +49,22 @@ export function SiteNavigation() {
             </ul>
           </li>
         })}
+        <li className={`site-menu-item has-sub site-menu-brands${expanded.includes(brandsMenu.label) ? ' is-expanded' : ''}`}>
+          <a href={brandsMenu.href} aria-haspopup="true" onClick={() => setOpen(false)}>{brandsMenu.label}</a>
+          {submenuToggle(brandsMenu.label, 'site-brands-submenu')}
+          <ul className="site-submenu site-submenu-brands" id="site-brands-submenu">
+            <li className="site-submenu-heading"><span>By equipment</span></li>
+            {brandsMenu.kinds.map(item => <li key={item.label}><a href={item.href} onClick={() => setOpen(false)}>{item.label}</a></li>)}
+            <li className="site-submenu-heading is-second-column"><span>Brands we service</span></li>
+            <li className="site-brand-logos is-second-column">
+              {brandsMenu.brands.map(b => <a key={b.name} className={`site-brand-tile${b.dark ? ' is-dark' : ''}`} href={b.href} aria-label={b.name} onClick={() => setOpen(false)}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- small local logos, sized here */}
+                <img src={b.logo} alt={`${b.name} logo`} width={b.width} decoding="async" style={{width: b.width}} />
+              </a>)}
+            </li>
+            <li className="site-submenu-all is-second-column"><a href={brandsMenu.all.href} onClick={() => setOpen(false)}>{brandsMenu.all.label}</a></li>
+          </ul>
+        </li>
         <li className={`site-menu-item has-sub${expanded.includes(servicesMenu.label) ? ' is-expanded' : ''}`}>
           <a href={servicesMenu.href} aria-haspopup="true" onClick={() => setOpen(false)}>{servicesMenu.label}</a>
           {submenuToggle(servicesMenu.label, 'site-services-submenu')}
