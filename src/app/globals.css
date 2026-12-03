@@ -448,3 +448,27 @@ a{color:var(--brand);text-underline-offset:3px}
 .reference-design details[data-role="problem"]>summary+div>div p:last-child:not(:first-of-type){color:#fff !important}
 @container (min-width:460px){.reference-design details[data-role="problem"]>summary+div{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.reference-design details[data-role="problem"]>summary+div>div:nth-child(3){grid-column:1/-1}}
 @container (min-width:860px){.reference-design details[data-role="problem"]>summary+div{grid-template-columns:repeat(3,minmax(0,1fr)) !important}.reference-design details[data-role="problem"]>summary+div>div:nth-child(3){grid-column:auto}}
+/* BRANDS menu (between Commercial and Services), as on citysuburbanheating.com/brands: "By equipment" links and a
+   grid of brand logo tiles, each logo centred in its tile. Room for the extra item: nav gaps 30 -> 24 (17 below
+   1200px), logo 190 -> 168, call and button a little tighter. */
+.site-brand-logos{display:grid;grid-template-columns:repeat(3,96px);gap:8px;padding:0 .5rem 6px}
+.site-submenu li.site-brand-logos:hover{background:none}
+.site-brand-tile{display:grid;place-items:center;height:48px;border:1px solid #DCE2E7;border-radius:8px;background:#fff;transition:border-color .2s,transform .2s}
+.site-brand-tile:hover{border-color:var(--site-navy);transform:translateY(-2px)}
+.site-brand-tile.is-dark{background:var(--site-navy);border-color:var(--site-navy)}
+.site-brand-tile img{display:block;height:auto;max-width:80px;margin:auto}
+@media(min-width:1101px){
+  .site-menu{column-gap:24px}
+  .site-menu-item.has-sub>a::after{right:-18px}
+  .site-logo img{max-width:168px}
+  .site-header-actions{gap:10px}
+  .site-call{padding-right:8px}
+  .site-schedule{font-size:15px;padding:9px 10px 9px 13px}
+  .site-menu-item:hover>.site-submenu-brands,.site-menu-item:focus-within>.site-submenu-brands{display:grid;grid-template-columns:repeat(2,max-content);grid-auto-flow:row dense;column-gap:40px;max-height:none;left:50%;transform:translateX(-50%)}
+  .site-submenu-brands>li{grid-column:1}
+  .site-submenu-brands>li.is-second-column{grid-column:2}
+  .site-submenu-brands>li.site-brand-logos{grid-row:span 4;align-self:start}
+}
+@media(min-width:1101px) and (max-width:1199px){.site-menu{column-gap:17px}.site-menu-item.has-sub>a::after{right:-15px;width:14px}.site-menu-item>a{font-size:13.5px}}
+@media(min-width:1200px){.site-menu{column-gap:30px}.site-menu-item.has-sub>a::after{right:-20px}.site-logo img{max-width:150px}}
+@media(max-width:1100px){.site-nav .site-submenu li.site-brand-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 14px 10px 26px}.site-brand-tile{height:44px}.site-brand-tile img{max-width:78%}}

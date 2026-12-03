@@ -3,6 +3,7 @@
 // Labels, order and links are copied exactly from the live WordPress menu and footer
 // (03/10/2026); links to service pages are relative (see app() below). These 24 dropdown keyword URLs are the exact paths in the approved
 // GitHub directory. The production proxy rollout is managed separately.
+// BRANDS sits between Commercial and Services (brandsMenu below).
 // "Service Areas" is replaced by "Services", with the same two-column dropdown as
 // the live home page menu: four other services and four main service areas.
 
@@ -70,6 +71,32 @@ export const liveMenu: MenuGroup[] = [
     ],
   },
 ]
+
+// BRANDS (between Commercial and Services), the same menu as on citysuburbanheating.com/brands: kinds of equipment
+// (each opens the brands hub with that filter on) and the six brands with the most published pages, as logo tiles.
+// The brand pages are their own app on the same domain, so links are absolute. Logos are this app's own copies.
+export type BrandTile = {name: string; href: string; logo: string; width: number; dark?: boolean}
+export const brandsMenu: MenuLink & {kinds: MenuLink[]; brands: BrandTile[]; all: MenuLink} = {
+  label: 'Brands',
+  href: wp('/brands/'),
+  kinds: [
+    {label: 'Furnaces', href: wp('/brands/#furnace')},
+    {label: 'Air conditioners', href: wp('/brands/#air-conditioner')},
+    {label: 'Tankless water heaters', href: wp('/brands/#tankless-water-heater')},
+    {label: 'Water heaters', href: wp('/brands/#water-heater')},
+    {label: 'Thermostats', href: wp('/brands/#thermostat')},
+  ],
+  // Logo widths give every logo the same visual weight (same rule as the brand pages app).
+  brands: [
+    {name: 'Rheem', href: wp('/brands/rheem/'), logo: '/services/images/brand-logos/rheem.png', width: 30},
+    {name: 'Carrier', href: wp('/brands/carrier/'), logo: '/services/images/brand-logos/carrier.png', width: 61},
+    {name: 'Goodman', href: wp('/brands/goodman/'), logo: '/services/images/brand-logos/goodman.png', width: 65},
+    {name: 'Lennox', href: wp('/brands/lennox/'), logo: '/services/images/brand-logos/lennox.png', width: 72},
+    {name: 'Trane', href: wp('/brands/trane/'), logo: '/services/images/brand-logos/trane.png', width: 73},
+    {name: 'Bradford White', href: wp('/brands/bradford-white/'), logo: '/services/images/brand-logos/bradford-white.png', width: 76, dark: true},
+  ],
+  all: {label: 'All brands →', href: wp('/brands/')},
+}
 
 export type ServicesColumn = {heading: string; items: MenuLink[]; all: MenuLink}
 
